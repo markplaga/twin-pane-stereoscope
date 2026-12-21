@@ -2,7 +2,7 @@
 
 A single-page viewer for side-by-side stereo pairs **and** ordinary single pictures. In stereo mode it splits an image down the middle into two panes and drives both off **one shared transform** — pan and zoom stay identical, so the pair stays registered at any magnification.
 
-Open `index.html` in a browser (needs `app.js`, `help.js`, `audio.js`, `profiles.js`, `cast.js`, `gestures.js` and `receiver.html` next to it). No build step. Works on GitHub Pages. Zip unpacking uses JSZip from a CDN.
+Open `index.html` in a browser (needs `vendor/`, `fonts/`, `offline.js`, `app.js` `help.js`, `audio.js`, `profiles.js`, `cast.js`, `gestures.js` and `receiver.html` next to it). No build step. Works on GitHub Pages. Zip unpacking uses JSZip, bundled in `vendor/` with the fonts in `fonts/`, so nothing is loaded from the internet.
 
 Press **?** (or the **?** button on the rail) for the built-in manual.
 
@@ -106,3 +106,6 @@ A profile is a saved setup: the viewing mode (cross-eyed, parallel, side by side
 Some embedded viewers (for example inside another app on an Android tablet) only open file pickers that accept images. Use **Files…**, or the **Zip files or pictures…** entry in the Folder menu. If a picker still will not open, open the page in a regular browser such as Chrome.
 
 Opens on a generated depth-test card. Load your own files before starting a slide show.
+
+## Offline use
+Load the page once while online (Add to Home Screen on an iPad or iPhone for an app icon). A service worker then stores the whole app, including JSZip and the fonts, and shows **Ready for offline use**. After that it opens in airplane mode, reads zips, folders and soundtracks from the device, and keeps working with saved profiles. Casting needs a network. Bumping a release (`tools/bump-version.sh`) makes installed copies offer an update.

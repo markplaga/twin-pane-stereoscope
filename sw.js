@@ -15,18 +15,29 @@
 //   network-first and wrote fresh responses into its cache, which
 //   could mix versions.
 // - Only the precached shell files are ever served from cache.
-//   CDN files (jszip from cdnjs, Google Fonts) are network-only and
-//   never cached. version.json is never intercepted. Non-GET requests
+//   JSZip and the fonts are bundled in vendor/ and fonts/ and
+//   precached, so the whole app works offline. version.json is never intercepted. Non-GET requests
 //   are never intercepted.
 // - localStorage / IndexedDB / saved profiles are never touched.
-const RELEASE = '1.0.1-20261126-1';
-const DISPLAY_VERSION = '1.0.1';
+const RELEASE = '1.0.2-20261221-1';
+const DISPLAY_VERSION = '1.0.2';
 const NAMESPACE = 'pwa::markplaga/twin-pane-stereoscope::';
 const CACHE = NAMESPACE + RELEASE;
 const SHELL = [
   './', 'index.html', 'profiles.html', 'receiver.html',
   'app.js', 'help.js', 'audio.js', 'profiles.js', 'cast.js', 'gestures.js',
   'manifest.webmanifest',
+  'offline.js',
+  'vendor/jszip.min.js',
+  'fonts/fonts.css',
+  'fonts/barlow-condensed-400.woff2',
+  'fonts/barlow-condensed-500.woff2',
+  'fonts/barlow-condensed-600.woff2',
+  'fonts/ibm-plex-mono-400.woff2',
+  'fonts/ibm-plex-mono-500.woff2',
+  'fonts/ibm-plex-sans-400.woff2',
+  'fonts/ibm-plex-sans-500.woff2',
+  'fonts/ibm-plex-sans-600.woff2',
   'icons/icon-192.png', 'icons/icon-512.png',
   'icons/maskable-192.png', 'icons/maskable-512.png', 'icons/apple-touch-icon.png'
 ];
@@ -37,6 +48,17 @@ const SHELL_PATHS = new Set([
   '/', '/index.html', '/profiles.html', '/receiver.html',
   '/app.js', '/help.js', '/audio.js', '/profiles.js', '/cast.js', '/gestures.js',
   '/manifest.webmanifest',
+  '/offline.js',
+  '/vendor/jszip.min.js',
+  '/fonts/fonts.css',
+  '/fonts/barlow-condensed-400.woff2',
+  '/fonts/barlow-condensed-500.woff2',
+  '/fonts/barlow-condensed-600.woff2',
+  '/fonts/ibm-plex-mono-400.woff2',
+  '/fonts/ibm-plex-mono-500.woff2',
+  '/fonts/ibm-plex-sans-400.woff2',
+  '/fonts/ibm-plex-sans-500.woff2',
+  '/fonts/ibm-plex-sans-600.woff2',
   '/icons/icon-192.png', '/icons/icon-512.png',
   '/icons/maskable-192.png', '/icons/maskable-512.png', '/icons/apple-touch-icon.png'
 ]);

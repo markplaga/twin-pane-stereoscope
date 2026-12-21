@@ -233,6 +233,14 @@
       <p>Take breaks. Eye strain is a sign to rest, not to push through.</p>
 
       <h2 id="h-fix">Troubleshooting</h2>
+      <h3>Using it with no internet (for example on a flight)</h3>
+      <p>The whole app, including the zip reader and the fonts, is stored on your device, so it runs with no connection. It only has to be stored once:</p>
+      <ol>
+        <li>While you are online, open the page (<b>Add to Home Screen</b> first if you want an app icon: Share button, then Add to Home Screen).</li>
+        <li>Wait for the message <b>“Ready for offline use”</b>. If it does not appear, reload once; it shows after the first full load of each new version.</li>
+        <li>Switch on airplane mode and open it again to check. Pictures, zips and soundtrack files come from your own device, so they work offline too, and so do saved profiles.</li>
+      </ol>
+      <p>If a new version is offered while you are online, tap <b>Update now</b> before you travel so the newest copy is the one stored. Casting needs a network and does not work offline.</p>
       <h3>The Zip… or Folder… button does nothing</h3>
       <p>Some in-app viewers (for example, an embedded browser inside another app on a tablet) only open file pickers for images. Use <b>Files…</b>, or open the menu from Folder… and choose <b>Zip files or pictures…</b>. If a picker still won’t open, open the viewer in a regular browser such as Chrome. Phones often can’t pick a whole folder; use the photo gallery or Files… instead.</p>
       <h3>“No images found”</h3>
